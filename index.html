@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10131c" />
+    <title>QuickDraw Duel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./">QUICKDRAW<span>DUEL</span></a>
+        <div id="account-bar" class="account-bar" hidden>
+          <span id="account-name"></span>
+          <button id="sign-out" class="button button-quiet" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <section id="auth-view" class="auth-view panel">
+        <p class="eyebrow">YOUR NEXT CHALLENGE</p>
+        <h1>Play. Improve.<br /><span>Climb the ranks.</span></h1>
+        <p class="muted">Sign in to save your level, best score, and leaderboard rank.</p>
+        <form id="auth-form">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="6"
+            required
+          />
+          <button id="auth-submit" class="button button-primary full-width" type="submit">
+            Sign in
+          </button>
+        </form>
+        <button id="toggle-auth" class="text-button" type="button">New here? Create an account</button>
+        <div class="divider"><span>or</span></div>
+        <button id="google-sign-in" class="button button-secondary full-width" type="button">
+          Continue with Google
+        </button>
+        <p id="auth-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <section id="game-view" hidden>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Ready, <span id="player-name">Player</span>?</h1>
+          </div>
+          <div class="rank-pill"><span id="player-tier">Bronze</span> <small>RANK</small></div>
+        </div>
+
+        <div class="dashboard">
+          <section class="panel game-panel">
+            <div class="game-heading">
+              <div>
+                <p class="eyebrow">REACTION CHALLENGE</p>
+                <h2>QuickDraw</h2>
+              </div>
+              <span id="round-indicator" class="round-indicator">5 rounds</span>
+            </div>
+            <p id="game-instructions" class="muted">
+              Start when you’re ready. Wait for the signal, then click as fast as you can.
+            </p>
+            <button id="game-button" class="game-button" type="button">Start challenge</button>
+            <p id="game-message" class="game-message" aria-live="polite"></p>
+            <div class="stats-row">
+              <div class="stat">
+                <span class="stat-label">LEVEL</span>
+                <strong id="player-level">1</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">TOTAL XP</span>
+                <strong id="player-xp">0</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-label">BEST SCORE</span>
+                <strong id="player-best">0</strong>
+              </div>
+            </div>
+            <div class="xp-track" aria-label="Experience progress">
+              <div id="xp-progress" class="xp-progress"></div>
+            </div>
+            <p id="xp-caption" class="xp-caption">0 / 500 XP to next level</p>
+          </section>
+
+          <aside class="panel leaderboard-panel">
+            <div class="game-heading">
+              <div>
+                <p class="eyebrow">TOP PLAYERS</p>
+                <h2>Leaderboard</h2>
+              </div>
+              <span class="live-dot" aria-label="Live leaderboard"></span>
+            </div>
+            <ol id="leaderboard" class="leaderboard">
+              <li class="empty-state">Scores appear here after the first challenge.</li>
+            </ol>
+            <button id="refresh-leaderboard" class="text-button" type="button">Refresh scores</button>
+          </aside>
+        </div>
+        <p id="app-message" class="message" aria-live="polite"></p>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
